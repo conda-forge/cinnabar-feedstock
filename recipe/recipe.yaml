@@ -14,7 +14,7 @@ source:
   sha256: bc4f84c00501ed16d4e7378a64a5c9b25bd64d20967f536cc14ee7e43833049f
 
 build:
-  number: 0
+  number: 1
   noarch: python
   script: SETUPTOOLS_SCM_PRETEND_VERSION=${{ version }} ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   python:
@@ -37,13 +37,16 @@ requirements:
     - python >=${{ python_min }}
     - scikit-learn
     - seaborn
+    - statsmodels
 
 tests:
   - python:
       imports:
         - cinnabar
       pip_check: true
-      python_version: ${{ python_min }}
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
   - requirements:
       run:
         - pip
